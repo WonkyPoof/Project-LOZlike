@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="LOZ/LOZ.vcxproj" Id="ac949590-c857-4250-9d16-b7bca7ae2f66" />
+</Solution>
