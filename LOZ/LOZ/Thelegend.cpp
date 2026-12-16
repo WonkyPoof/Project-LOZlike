@@ -1,5 +1,7 @@
 #include <iostream> 
 #include <cstdlib>
+#include <ctime>
+
 #define IMM2D_IMPLEMENTATION
 #define IMM2D_WIDTH 220
 #define IMM2D_HEIGHT 180
@@ -7,18 +9,34 @@
 
 #include "immediate2d.h"
 
+void showbomb(int y, int x, int show, Image w) {
 
-void labubu(Image k, Image l, Image w) {
+	if (show == 1) {
+		DrawImage(y, x, w);
+	}
 
-	DrawRectangle(0, 0, 220, 35, Green);
-	DrawRectangle(5, 10, 40, 20, Red);
-	DrawString(60, 9, "X", "Comic_Sans", 4, White);
-	DrawString(60, 18, "X", "Comic_Sans", 4, White);
-	DrawString(60, 25, "X", "Comic_Sans", 4, White);
-	DrawImage(57, 10, k);
-	DrawImage(55, 19, l);
-	DrawImage(56, 26, w);
+}
 
+void labubu(Image k, Image l, Image w, int bom, int kees, int rup) {
+
+	Color lol = MakeColor(247, 162, 35);
+
+	std::string nbom = std::to_string(bom); // converte un numero int in una stringa
+	std::string nkey = std::to_string(kees);
+	std::string nrup = std::to_string(rup);
+
+	DrawRectangle(0, 0, 220, 40, Black);
+	DrawRectangle(5, 15, 50, 20, Red);
+	DrawString(70, 14, "X", "Comic_Sans", 4, White);
+	DrawString(75, 14, nrup.c_str(), "Comic_Sans", 4, White); // c.str serve a convertire una stringa in una costante stringa
+	DrawString(70, 23, "X", "Comic_Sans", 4, White);
+	DrawString(75, 23, nkey.c_str(), "Comic_Sans", 4, White);
+	DrawString(70, 30, "X", "Comic_Sans", 4, White);
+	DrawString(75, 30, nbom.c_str(), "Comic_Sans", 4, White);
+	DrawImage(67, 15, k);
+	DrawImage(65, 23, l);
+	DrawImage(66, 31, w);
+	DrawRectangle(0, 40, 220, IMM2D_HEIGHT - 35, lol);
 
 }
 
@@ -139,33 +157,76 @@ void huh(int& x, int& y, int& bc, int pxc, int py) {
 
 void augh(int b, int x, int y) {
 
+	
+	char k = LastKey();
 
-	if (b == 2) {
+	if (b == 2 && k != 'z') {
 		Image bam = LoadImage("Blink.png");
 		DrawImage(x, y, bam);
 
 		Wait(50);
+		Clear();
+		
 	}
-	if (b == 1) {
+	
+	else if (b == 2 && k == 'z') {
+		Image b = LoadImage("FSblinkD.png");
+		DrawImage(x, y, b);
+		Wait(350);
+		Clear();
+	}
+
+
+	if (b == 1 && k != 'z') {
 		Image bam = LoadImage("Blinkback.png");
 		DrawImage(x, y, bam);
 
 		Wait(50);
+		Clear();
 	}
-	if (b == 0) {
+
+	else if (k == 'z' && b == 1) {
+		Image b = LoadImage("SblinkU.png");
+		DrawImage(x, y - 1, b);
+		Wait(350);
+		Clear();
+	}
+	if (b == 0 && k != 'z') {
 		Image bam = LoadImage("BlinkLeft.png");
 		DrawImage(x, y, bam);
 
 		Wait(50);
+
+		}
+	else if (k == 'z' && b == 0) {
+		Image b = LoadImage("SblinkL.png");
+		DrawImage(x - 6, y, b);
+		Wait(350);
+		Clear();
+
 	}
-	if (b == 3) {
+	if (b == 3 && k != 'z') {
 		Image bam = LoadImage("BlinkRight.png");
 		DrawImage(x, y, bam);
 
 		Wait(50);
+
+	}
+	else if (k == 'z' && b == 3) {
+		Image b = LoadImage("SblinkR.png");
+		DrawImage(x + 1, y - 1, b);
+		Wait(350);
+		Clear();
 	}
 }
+
+void back(int bac) {
+
+}
 void run() {
+
+	srand(time(NULL));
+
 
 	int xfron, yfron, bac, t; // movimento personaggio
 	int hudx, hudy, hudl, hudh, invy, invx; // inventario
@@ -173,11 +234,22 @@ void run() {
 	int pixx, pixy, pixxcorner; // lunghezza e altezza sprite
 	int zoneind; // indica la zona nella mappa
 	int nbom, nkey, nrup; //indica il numero di risorse
+	int zone; //indica la zona in cui si trova il player
+	int randresource; //probabilità di drops
+	int getbomb, bombx,bomby, bombxonscreen, bombyonscreen, bombonscreen, bombtime;
 
+	bombtime = 0;
+	bombonscreen = 0;
+	bombxonscreen = 0;
+	bombyonscreen = 0;
+	
+
+	char k = LastKey();
+	zone = 0;
 	pixx = 8;
 	pixy = 18;
 	pixxcorner = 9;
-	
+
 	bac = 2;
 	xfron = 110;
 	yfron = 90;
@@ -192,6 +264,9 @@ void run() {
 	mapl = 40;
 	maph = 20;
 
+	nbom = 0;
+	nkey = 0;
+	nrup = 0;
 
 	
 	Image bam = LoadImage("Blink.png");
@@ -203,10 +278,19 @@ void run() {
 	Image explo = LoadImage("Kablow.png");
 
 	
-
+	
 
 	while (true) {
 
+		getbomb = 0;
+
+		if (bombonscreen == 0) {
+			bombx = 1 + rand() % 219;
+			bomby = 41 + rand() & 179;
+		}
+		
+
+		randresource = rand() % 6;
 
 		while (GetKeyState(VK_LEFT) & 0x8000 || GetKeyState(VK_RIGHT) & 0x8000 || GetKeyState(VK_DOWN) & 0x8000 || GetKeyState(VK_UP) & 0x8000) {
 
@@ -232,37 +316,79 @@ void run() {
 
 				while (GetKeyState(VK_LEFT) & 0x8000)
 				{
-					labubu(rupee, key, explo);
+					labubu(rupee, key, explo, nbom, nkey, nrup);
+					showbomb(bombxonscreen, bombyonscreen, bombonscreen, explo);
 					huh(xfron, yfron, bac, pixxcorner, pixy);
 				}
 
 			
 			while (GetKeyState(VK_UP) & 0x8000)
 			{
-				labubu(rupee, key, explo);
+				labubu(rupee, key, explo, nbom, nkey, nrup);
+				showbomb(bombxonscreen, bombyonscreen, bombonscreen, explo);
 				huh(xfron, yfron, bac, pixxcorner, pixy);
 
 			}
 			while (GetKeyState(VK_DOWN) & 0x8000)
 			{
-				labubu(rupee, key, explo);
+				labubu(rupee, key, explo, nbom, nkey, nrup);
+				showbomb(bombxonscreen, bombyonscreen, bombonscreen, explo);
 				huh(xfron, yfron, bac, pixxcorner, pixy);
 
 			}
 			while (GetKeyState(VK_RIGHT) & 0x8000)
 			{
-				labubu(rupee, key, explo);
+				labubu(rupee, key, explo, nbom, nkey, nrup);
+				showbomb(bombxonscreen, bombyonscreen, bombonscreen, explo);
 				huh(xfron, yfron, bac, pixxcorner, pixy);
+
 
 			}
 
+			if (randresource == 1) {
+				getbomb = 1;
+			}
+
+			if (getbomb == 1) {
+				bombxonscreen = bombx;
+				bombyonscreen = bomby;
+				bombonscreen = 1;
+			}
+			
+			if (bombonscreen == 1) {
+				
+				bombtime++;
+
+				if (bombtime >= 20) {
+					bombonscreen = 0;
+					getbomb = 0;
+					randresource = 0;
+					
+				}
+			}
+			if (bombtime > 20) {
+				bombtime = 0;
+			}
+
+			nkey++;
+			nrup++;
+
+			if (nbom >= 20) {
+				nbom = 20;
+			}
+			if (nkey >= 20) {
+				nkey = 20;
+			}
+			if (nrup >= 99) {
+				nrup = 99;
+			}
 
 			}
 
 		Clear();
 
-		labubu(rupee, key, explo);
-
+		labubu(rupee, key, explo, nbom, nkey, nrup);
+		showbomb(bombxonscreen, bombyonscreen, bombonscreen, explo);
 		augh(bac, xfron, yfron);
 	}
 
