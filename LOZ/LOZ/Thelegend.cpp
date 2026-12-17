@@ -17,7 +17,7 @@ void showbomb(int y, int x, int show, Image w) {
 
 }
 
-void labubu(Image k, Image l, Image w, int bom, int kees, int rup) {
+void labubu(Image k, Image l, Image w, int bom, int kees, int rup, int ind) {
 
 	Color lol = MakeColor(247, 162, 35);
 
@@ -36,7 +36,18 @@ void labubu(Image k, Image l, Image w, int bom, int kees, int rup) {
 	DrawImage(67, 15, k);
 	DrawImage(65, 23, l);
 	DrawImage(66, 31, w);
-	DrawRectangle(0, 40, 220, IMM2D_HEIGHT - 35, lol);
+	if (ind == 1) {
+		DrawRectangle(0, 40, 220, IMM2D_HEIGHT - 35, lol);
+		DrawRectangle(0, 40, 220, 20, Blue);
+		DrawRectangle(0, 60, 20, 60, Blue);
+		DrawRectangle(200, 60, 20, 60, Blue);
+	}
+	if (ind == 2) {
+		DrawRectangle(0, 40, 220, IMM2D_HEIGHT - 35, lol);
+		DrawRectangle(0, 40, 220, 20, Red);
+		DrawRectangle(0, 60, 20, 60, Red);
+		DrawRectangle(200, 60, 20, 60, Red);
+	}
 
 }
 
@@ -242,7 +253,7 @@ void run() {
 	bombonscreen = 0;
 	bombxonscreen = 0;
 	bombyonscreen = 0;
-	
+	zoneind = 1;
 
 	char k = LastKey();
 	zone = 0;
@@ -316,7 +327,7 @@ void run() {
 
 				while (GetKeyState(VK_LEFT) & 0x8000)
 				{
-					labubu(rupee, key, explo, nbom, nkey, nrup);
+					labubu(rupee, key, explo, nbom, nkey, nrup, zoneind);
 					showbomb(bombxonscreen, bombyonscreen, bombonscreen, explo);
 					huh(xfron, yfron, bac, pixxcorner, pixy);
 				}
@@ -324,30 +335,40 @@ void run() {
 			
 			while (GetKeyState(VK_UP) & 0x8000)
 			{
-				labubu(rupee, key, explo, nbom, nkey, nrup);
+				labubu(rupee, key, explo, nbom, nkey, nrup, zoneind);
 				showbomb(bombxonscreen, bombyonscreen, bombonscreen, explo);
 				huh(xfron, yfron, bac, pixxcorner, pixy);
 
 			}
 			while (GetKeyState(VK_DOWN) & 0x8000)
 			{
-				labubu(rupee, key, explo, nbom, nkey, nrup);
+				labubu(rupee, key, explo, nbom, nkey, nrup, zoneind);
 				showbomb(bombxonscreen, bombyonscreen, bombonscreen, explo);
 				huh(xfron, yfron, bac, pixxcorner, pixy);
 
 			}
 			while (GetKeyState(VK_RIGHT) & 0x8000)
 			{
-				labubu(rupee, key, explo, nbom, nkey, nrup);
+				labubu(rupee, key, explo, nbom, nkey, nrup, zoneind);
 				showbomb(bombxonscreen, bombyonscreen, bombonscreen, explo);
 				huh(xfron, yfron, bac, pixxcorner, pixy);
 
 
 			}
 
-			if (randresource == 1) {
-				getbomb = 1;
+			if (yfron >= IMM2D_HEIGHT - 19 && zoneind == 1) {
+				zoneind = 2;
+				yfron = 60;
 			}
+
+			if (yfron <= 45 && zoneind == 2) {
+				zoneind = 1;
+				yfron = 150;
+			}
+
+			/*if (randresource == 1) {
+				getbomb = 1;
+			}*/
 
 			if (getbomb == 1) {
 				bombxonscreen = bombx;
@@ -369,9 +390,10 @@ void run() {
 			if (bombtime > 20) {
 				bombtime = 0;
 			}
+			// da utilizzare con altri item
 
-			nkey++;
-			nrup++;
+			/*nkey++;
+			nrup++; */
 
 			if (nbom >= 20) {
 				nbom = 20;
@@ -385,9 +407,15 @@ void run() {
 
 			}
 
+		if (xfron + 8 >= bombxonscreen && xfron <= bombxonscreen + 5 && yfron + 17 >= bombyonscreen && yfron <= bombyonscreen + 4 && bombonscreen == 1) {
+			nbom++;
+			bombonscreen = 0;
+		}
+		// da utilizzare con altri item
+
 		Clear();
 
-		labubu(rupee, key, explo, nbom, nkey, nrup);
+		labubu(rupee, key, explo, nbom, nkey, nrup, zoneind);
 		showbomb(bombxonscreen, bombyonscreen, bombonscreen, explo);
 		augh(bac, xfron, yfron);
 	}
