@@ -9,6 +9,29 @@
 
 #include "immediate2d.h"
 
+void place(int x, int y, int zone) {
+	if (y >= IMM2D_HEIGHT - 19 && zone == 1) {
+		zone = 2;
+		y = 45;
+	}
+
+	if (y <= 40 && zone == 2) {
+		zone = 1;
+		y = 150;
+	}
+
+	if (x >= IMM2D_WIDTH - 9 && zone == 2) {
+		zone = 4;
+		x = 6;
+	}
+	if (x <= 1 && zone == 2) {
+		zone = 3;
+		x = IMM2D_WIDTH - 13;
+	}
+
+
+}
+
 void showbomb(int y, int x, int show, Image w) {
 
 	if (show == 1) {
@@ -20,6 +43,7 @@ void showbomb(int y, int x, int show, Image w) {
 void labubu(Image k, Image l, Image w, int bom, int kees, int rup, int ind) {
 
 	Color lol = MakeColor(247, 162, 35);
+	Image d = LoadImage("Doorlocked.png");
 
 	std::string nbom = std::to_string(bom); // converte un numero int in una stringa
 	std::string nkey = std::to_string(kees);
@@ -38,17 +62,43 @@ void labubu(Image k, Image l, Image w, int bom, int kees, int rup, int ind) {
 	DrawImage(66, 31, w);
 	if (ind == 1) {
 		DrawRectangle(0, 40, 220, IMM2D_HEIGHT - 35, lol);
-		DrawRectangle(0, 40, 220, 20, Blue);
-		DrawRectangle(0, 60, 20, 60, Blue);
-		DrawRectangle(200, 60, 20, 60, Blue);
+		DrawRectangle(0, 40, 220, 70, Blue);
+		DrawRectangle(0, IMM2D_HEIGHT - 20, 70, 20, Brown);
+		DrawRectangle(IMM2D_WIDTH-70, IMM2D_HEIGHT - 20, 70, 20, Brown);
 	}
 	if (ind == 2) {
-		DrawRectangle(0, 40, 220, IMM2D_HEIGHT - 35, lol);
-		DrawRectangle(0, 40, 220, 20, Red);
-		DrawRectangle(0, 60, 20, 60, Red);
-		DrawRectangle(200, 60, 20, 60, Red);
+		DrawRectangle(0, 40, 70, IMM2D_HEIGHT - 90, Brown);
+		DrawRectangle(IMM2D_WIDTH-70, 40, 70, IMM2D_HEIGHT - 90, Brown);
+		DrawRectangle(70, 40, IMM2D_WIDTH-140, IMM2D_HEIGHT - 90, lol);
+		DrawRectangle(0, IMM2D_HEIGHT-70, IMM2D_WIDTH, 70, lol);
+		DrawRectangle(0, IMM2D_HEIGHT - 20, IMM2D_WIDTH, 20, Brown);
+		DrawRectangle(54, IMM2D_HEIGHT - 90, 11, 20, Black);
+		DrawImage(IMM2D_WIDTH - 76, IMM2D_HEIGHT - 96, d);
 	}
+	if (ind == 5) {
+		DrawRectangle(IMM2D_WIDTH - 70, 40, 70, 70, Brown);
+		DrawRectangle(0, 40, 80, IMM2D_HEIGHT, Blue);
+		DrawRectangle(80, 40, IMM2D_WIDTH - 150, IMM2D_HEIGHT, lol);
+		DrawRectangle(IMM2D_WIDTH - 70, 110, 70, 70, lol);
+	}
+	if (ind == 8) {
+		DrawRectangle(0, 40, 70, 70, Brown);
+		DrawRectangle(0, 110, IMM2D_WIDTH - 80, IMM2D_HEIGHT - 70, lol);
+		DrawRectangle(70, 40, IMM2D_WIDTH - 150, 70, lol);
+		DrawRectangle(IMM2D_WIDTH - 80, 40, 80, IMM2D_HEIGHT - 40, Blue);
+	}
+	if (ind == 7) {
+		DrawRectangle(0, 40, IMM2D_WIDTH, IMM2D_HEIGHT-40, Blue);
+		DrawRectangle(0, 80, IMM2D_WIDTH - 80, IMM2D_HEIGHT - 80, lol);
+		DrawRectangle(0, IMM2D_HEIGHT - 20, 70, 20, Brown);
+		
+	}
+	if (ind == 4) {
+		DrawRectangle(0, 40, IMM2D_WIDTH, IMM2D_HEIGHT - 40, Blue);
+		DrawRectangle(80, 80, IMM2D_WIDTH - 80, IMM2D_HEIGHT - 80, lol);
+		DrawRectangle(IMM2D_WIDTH-70, IMM2D_HEIGHT - 20, 70, 20, Brown);
 
+	}
 }
 
 void huh(int& x, int& y, int& bc, int pxc, int py) {
@@ -358,14 +408,64 @@ void run() {
 
 			if (yfron >= IMM2D_HEIGHT - 19 && zoneind == 1) {
 				zoneind = 2;
-				yfron = 60;
+				yfron = 45;
 			}
 
-			if (yfron <= 45 && zoneind == 2) {
+			if (yfron <= 40 && zoneind == 2) {
 				zoneind = 1;
 				yfron = 150;
 			}
 
+			if (xfron >= IMM2D_WIDTH - 9 && zoneind == 2) {
+				zoneind = 8;
+				xfron = 6;
+			}
+			if (xfron <= 1 && zoneind == 2) {
+				zoneind = 5;
+				xfron = IMM2D_WIDTH-13;
+			}
+			if (xfron >= IMM2D_WIDTH - 9 && zoneind == 5) {
+				zoneind = 2;
+				xfron = 6;
+			}
+			if (yfron <= 40 && zoneind == 5) {
+				zoneind = 4;
+				yfron = 150;
+			}
+			if (yfron <= 40 && zoneind == 8 || xfron >= IMM2D_WIDTH - 9 && zoneind == 1) {
+				if (zoneind == 8) {
+					
+					yfron = 150;
+				}
+				else {
+					xfron = 6;
+				}
+				zoneind = 7;
+			}
+			if (yfron >= IMM2D_HEIGHT - 18 && zoneind == 7) {
+				yfron = 46;
+				zoneind = 8;
+			}
+			if (xfron <= 3 && zoneind == 7) {
+				xfron = IMM2D_WIDTH - 12;
+				zoneind = 1;
+			}
+			if (xfron <= 3 && zoneind == 8) {
+				xfron = IMM2D_WIDTH - 12;
+				zoneind = 2;
+			}
+			if (xfron <= 3 && zoneind == 1) {
+				xfron = IMM2D_WIDTH - 12;
+				zoneind = 4;
+			}
+			if (xfron >= IMM2D_WIDTH - 9 && zoneind == 4) {
+				zoneind = 1;
+				xfron = 12;
+			}
+			if (yfron >= IMM2D_HEIGHT - 18 && zoneind == 4) {
+				yfron = 46;
+				zoneind = 5;
+			}
 			/*if (randresource == 1) {
 				getbomb = 1;
 			}*/
