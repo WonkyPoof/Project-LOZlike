@@ -41,7 +41,7 @@ void showbomb(int y, int x, int show, Image w) {
 }
 
 void labubu(Image k, Image l, Image w, int bom, int kees, int rup, int ind) {
-
+	
 	Color lol = MakeColor(247, 162, 35);
 	Image d = LoadImage("Doorlocked.png");
 
@@ -73,19 +73,21 @@ void labubu(Image k, Image l, Image w, int bom, int kees, int rup, int ind) {
 		DrawRectangle(0, IMM2D_HEIGHT-70, IMM2D_WIDTH, 70, lol);
 		DrawRectangle(0, IMM2D_HEIGHT - 20, IMM2D_WIDTH, 20, Brown);
 		DrawRectangle(54, IMM2D_HEIGHT - 90, 11, 20, Black);
-		DrawImage(IMM2D_WIDTH - 76, IMM2D_HEIGHT - 96, d);
+		DrawImage(IMM2D_WIDTH - 65, IMM2D_HEIGHT - 91, d);
 	}
 	if (ind == 5) {
 		DrawRectangle(IMM2D_WIDTH - 70, 40, 70, 70, Brown);
 		DrawRectangle(0, 40, 80, IMM2D_HEIGHT, Blue);
 		DrawRectangle(80, 40, IMM2D_WIDTH - 150, IMM2D_HEIGHT, lol);
 		DrawRectangle(IMM2D_WIDTH - 70, 110, 70, 70, lol);
+		DrawRectangle(IMM2D_WIDTH - 50, IMM2D_HEIGHT-20, 50, 20, Brown);
 	}
 	if (ind == 8) {
 		DrawRectangle(0, 40, 70, 70, Brown);
 		DrawRectangle(0, 110, IMM2D_WIDTH - 80, IMM2D_HEIGHT - 70, lol);
 		DrawRectangle(70, 40, IMM2D_WIDTH - 150, 70, lol);
 		DrawRectangle(IMM2D_WIDTH - 80, 40, 80, IMM2D_HEIGHT - 40, Blue);
+		DrawRectangle(0, IMM2D_HEIGHT - 20, 90, 20, Brown);
 	}
 	if (ind == 7) {
 		DrawRectangle(0, 40, IMM2D_WIDTH, IMM2D_HEIGHT-40, Blue);
@@ -99,7 +101,74 @@ void labubu(Image k, Image l, Image w, int bom, int kees, int rup, int ind) {
 		DrawRectangle(IMM2D_WIDTH-70, IMM2D_HEIGHT - 20, 70, 20, Brown);
 
 	}
+	if (ind == 6) {
+		CONST int RIGA = 3;
+		CONST int COLONNA = 6;
+
+		CONST int RIGA2 = 2;
+		CONST int COLONNA2 = 6;
+
+		int ybush = 130;
+		int xbush = 85;
+		int matrice[RIGA][COLONNA] = {
+			{ 1, 1, 1, 1, 1, 1 },
+			{ 1, 1, 1, 1, 1, 1 },
+			{ 1, 1, 1, 1, 1, 1 } };
+		
+		int posbush[RIGA2][COLONNA2] = { { xbush, xbush + 10, xbush + 20, xbush + 30, xbush + 40, xbush + 50 },
+										 { ybush, ybush - 10, ybush - 20, ybush - 30, ybush - 40, ybush -50}};
+
+		
+
+		Image p = LoadImage("grass.png");
+		DrawRectangle(0, 40, IMM2D_WIDTH, IMM2D_HEIGHT - 40, Blue);
+		DrawRectangle(80, 40, IMM2D_WIDTH - 80, IMM2D_HEIGHT - 40, lol);
+		DrawRectangle(IMM2D_WIDTH - 50, 40, 50, IMM2D_HEIGHT-40, Brown);
+		DrawRectangle(80, IMM2D_HEIGHT-20, 90, 20, Brown);
+		
+		int i = 0;
+
+		while (i < COLONNA) {
+
+			xbush = 85;
+
+			int cont = 0;
+
+			while (cont < COLONNA) {
+				if (matrice[i][cont] == 1) {
+					DrawImage(xbush, ybush, p);
+
+				}
+				xbush += 10;
+				cont++;
+			}
+
+
+
+			ybush -= 10;
+			i++;
+		}
+
+
+	}
+	if (ind == 9) {
+		DrawRectangle(0, 40, IMM2D_WIDTH, IMM2D_HEIGHT, Brown);
+		DrawRectangle(IMM2D_WIDTH - 80, 40, 80, 40, Blue);
+		DrawRectangle(IMM2D_WIDTH - 150, 40, 50, IMM2D_HEIGHT - 40, lol);
+		DrawRectangle(0, IMM2D_HEIGHT-80, IMM2D_WIDTH, 50, lol);
+
+
+	}
+	if (ind == 3) {
+		Image k = LoadImage("King.png");
+		DrawRectangle(0, 40, IMM2D_WIDTH, IMM2D_HEIGHT - 40, Brown);
+		DrawRectangle(30, IMM2D_HEIGHT - 60, IMM2D_WIDTH-30, 50, lol);
+		DrawRectangle(30, IMM2D_HEIGHT - 130, IMM2D_WIDTH - 60, 90, lol);
+		DrawRectangle(60, 60, 100, 60, Green);
+		DrawImage(104, 80, k);
+	}
 }
+	
 
 void huh(int& x, int& y, int& bc, int pxc, int py) {
 
@@ -118,7 +187,7 @@ void huh(int& x, int& y, int& bc, int pxc, int py) {
 			x = x;
 			Image b = LoadImage("BlinkLeftW.png");
 			DrawImage(x, y, b);
-			Wait(50);
+			Wait(30);
 			Clear();
 			
 		}
@@ -127,7 +196,7 @@ void huh(int& x, int& y, int& bc, int pxc, int py) {
 			x--;
 			Image b = LoadImage("BlinkLeftW.png");
 			DrawImage(x, y, b);
-			Wait(50);
+			Wait(30);
 			Clear();
 		}
 
@@ -147,7 +216,7 @@ void huh(int& x, int& y, int& bc, int pxc, int py) {
 			x = x;
 			Image b = LoadImage("BlinkRightW.png");
 			DrawImage(x, y, b);
-			Wait(50);
+			Wait(30);
 			Clear();
 			
 
@@ -156,7 +225,7 @@ void huh(int& x, int& y, int& bc, int pxc, int py) {
 			x++;
 			Image b = LoadImage("BlinkRightW.png");
 			DrawImage(x, y, b);
-			Wait(50);
+			Wait(30);
 			Clear();
 		}
 	}
@@ -176,14 +245,14 @@ void huh(int& x, int& y, int& bc, int pxc, int py) {
 			y = y;
 			Image b = LoadImage("Blinkback.png");
 			DrawImage(x, y, b);
-			Wait(50);
+			Wait(30);
 			Clear();
 		}
 		else {
 			y--;
 			Image b = LoadImage("Blinkback.png");
 			DrawImage(x, y, b);
-			Wait(50);
+			Wait(30);
 			Clear();
 		}
 	}
@@ -203,14 +272,14 @@ void huh(int& x, int& y, int& bc, int pxc, int py) {
 			y = y;
 			Image b = LoadImage("Blink.png");
 			DrawImage(x, y, b);
-			Wait(50);
+			Wait(30);
 			Clear();
 		}
 		else {
 			y++;
 			Image b = LoadImage("Blink.png");
 			DrawImage(x, y, b);
-			Wait(50);
+			Wait(30);
 			Clear();
 		}
 	}
@@ -225,7 +294,7 @@ void augh(int b, int x, int y) {
 		Image bam = LoadImage("Blink.png");
 		DrawImage(x, y, bam);
 
-		Wait(50);
+		Wait(30);
 		Clear();
 		
 	}
@@ -242,7 +311,7 @@ void augh(int b, int x, int y) {
 		Image bam = LoadImage("Blinkback.png");
 		DrawImage(x, y, bam);
 
-		Wait(50);
+		Wait(30);
 		Clear();
 	}
 
@@ -256,7 +325,7 @@ void augh(int b, int x, int y) {
 		Image bam = LoadImage("BlinkLeft.png");
 		DrawImage(x, y, bam);
 
-		Wait(50);
+		Wait(30);
 
 		}
 	else if (k == 'z' && b == 0) {
@@ -270,7 +339,7 @@ void augh(int b, int x, int y) {
 		Image bam = LoadImage("BlinkRight.png");
 		DrawImage(x, y, bam);
 
-		Wait(50);
+		Wait(30);
 
 	}
 	else if (k == 'z' && b == 3) {
@@ -297,13 +366,15 @@ void run() {
 	int nbom, nkey, nrup; //indica il numero di risorse
 	int zone; //indica la zona in cui si trova il player
 	int randresource; //probabilità di drops
+	int swordx, swordy; // hitbox spada
 	int getbomb, bombx,bomby, bombxonscreen, bombyonscreen, bombonscreen, bombtime;
+	int speczone = 0;
 
 	bombtime = 0;
 	bombonscreen = 0;
 	bombxonscreen = 0;
 	bombyonscreen = 0;
-	zoneind = 1;
+	zoneind = 3;
 
 	char k = LastKey();
 	zone = 0;
@@ -353,7 +424,7 @@ void run() {
 
 		randresource = rand() % 6;
 
-		while (GetKeyState(VK_LEFT) & 0x8000 || GetKeyState(VK_RIGHT) & 0x8000 || GetKeyState(VK_DOWN) & 0x8000 || GetKeyState(VK_UP) & 0x8000) {
+		if (GetKeyState(VK_LEFT) & 0x8000 || GetKeyState(VK_RIGHT) & 0x8000 || GetKeyState(VK_DOWN) & 0x8000 || GetKeyState(VK_UP) & 0x8000) {
 
 			if (GetKeyState(VK_LEFT) & 0x8000) {
 				bac = 0;
@@ -465,6 +536,69 @@ void run() {
 			if (yfron >= IMM2D_HEIGHT - 18 && zoneind == 4) {
 				yfron = 46;
 				zoneind = 5;
+			}
+			if (yfron >= IMM2D_HEIGHT - 18 && zoneind == 4) {
+				yfron = 46;
+				zoneind = 5;
+			}
+			if (yfron >= IMM2D_HEIGHT - 18 && zoneind == 5) {
+				yfron = 46;
+				zoneind = 6;
+			}
+			if (yfron <= 40 && zoneind == 6) {
+				yfron = 150;
+				zoneind = 5;
+			}
+			if (yfron >= IMM2D_HEIGHT - 18 && zoneind == 8) {
+				yfron = 46;
+				zoneind = 9;
+			}
+
+			if (yfron <= 40 && zoneind == 9) {
+				yfron = 150;
+				zoneind = 8;
+
+			}
+			if (zoneind == 9) {
+
+				if (xfron <= 3) {
+					if (speczone == 4) {
+						xfron = IMM2D_WIDTH - 12;
+						zoneind = 3;
+					}
+					else {
+						yfron = 45;
+						xfron = 90;
+					}
+					
+				}
+				if (xfron >= IMM2D_WIDTH - 9) {
+					yfron = 45;
+					xfron = 90;
+
+					if (speczone == 1) {
+						speczone = 2;
+					}
+					else if (speczone == 3) {
+						speczone = 4;
+					}
+					else {
+						speczone = 0;
+					}
+				}
+				if (yfron >= IMM2D_HEIGHT - 18) {
+					yfron = 45;
+					xfron = 90;
+					if (speczone == 0) {
+						speczone = 1;
+					}
+					else if (speczone == 2) {
+						speczone = 3;
+					}
+					else {
+						speczone = 0;
+					}
+				}
 			}
 			/*if (randresource == 1) {
 				getbomb = 1;
